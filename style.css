@@ -1,0 +1,1513 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #08060d;
+    color: white;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+::selection {
+    background: #ff4f91;
+    color: white;
+}
+
+
+/* =========================
+   COLORS
+========================= */
+
+:root {
+    --pink: #ff4f91;
+    --pink-light: #ff9fc4;
+    --red: #ff315f;
+    --blue: #4db8ff;
+    --blue-dark: #1769aa;
+    --purple: #a66cff;
+}
+
+
+/* =========================
+   INTRO
+========================= */
+
+.intro-screen {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 50% 40%,
+            rgba(255, 60, 130, .22),
+            transparent 35%),
+        radial-gradient(circle at 20% 80%,
+            rgba(60, 160, 255, .14),
+            transparent 30%),
+        linear-gradient(145deg,
+            #090511,
+            #1c0717,
+            #070b1b);
+}
+
+.intro-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        radial-gradient(circle,
+            rgba(255, 255, 255, .35) 1px,
+            transparent 1px);
+
+    background-size: 45px 45px;
+    opacity: .15;
+}
+
+.intro-content {
+    width: min(90%, 650px);
+    position: relative;
+    z-index: 5;
+
+    animation: introFloat 5s ease-in-out infinite;
+}
+
+.intro-heart {
+    font-size: 45px;
+    color: var(--pink);
+
+    animation: heartbeat 1.4s infinite;
+
+    margin-bottom: 15px;
+}
+
+.intro-small {
+    color: #bbaebc;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+.intro-content h1 {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: clamp(5rem, 14vw, 9rem);
+
+    line-height: .8;
+
+    margin: 25px 0;
+}
+
+.intro-content h1 span {
+    display: block;
+    font-size: 45px;
+}
+
+.intro-text {
+    max-width: 500px;
+    margin: 30px auto;
+
+    color: #d1c7d2;
+
+    line-height: 1.9;
+    font-size: .9rem;
+}
+
+.main-btn,
+.final-btn {
+    position: relative;
+    overflow: hidden;
+
+    border: none;
+    border-radius: 50px;
+
+    padding: 17px 30px;
+
+    color: white;
+
+    background:
+        linear-gradient(135deg,
+            #ff3978,
+            #bc285f);
+
+    cursor: pointer;
+
+    font-size: .9rem;
+    font-weight: 600;
+
+    box-shadow:
+        0 15px 45px rgba(255, 48, 110, .35);
+
+    transition: .3s;
+}
+
+.main-btn:hover,
+.final-btn:hover {
+    transform: translateY(-4px) scale(1.03);
+
+    box-shadow:
+        0 20px 60px rgba(255, 48, 110, .5);
+}
+
+.from-text {
+    margin-top: 25px;
+
+    color: #817485;
+
+    font-size: .7rem;
+    letter-spacing: 2px;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.hidden {
+    display: none;
+}
+
+.section {
+    position: relative;
+    padding: 120px 7%;
+    overflow: hidden;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(circle at 50% 40%,
+            rgba(255, 45, 104, .22),
+            transparent 30%),
+        #0b0612;
+}
+
+.hero-content {
+    max-width: 900px;
+    position: relative;
+    z-index: 5;
+}
+
+.crown {
+    color: var(--pink);
+    font-size: 25px;
+
+    animation: sparkle 2s infinite;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+
+    letter-spacing: 4px;
+
+    font-size: .7rem;
+
+    color: #a99baa;
+
+    margin-bottom: 18px;
+}
+
+.hero h2 {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: clamp(4rem, 11vw, 8.5rem);
+
+    line-height: .8;
+}
+
+.hero h2 span {
+    display: block;
+
+    background:
+        linear-gradient(90deg,
+            #ff4d8b,
+            #ffffff,
+            #55baff);
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+.big-heart {
+    margin: 40px 0;
+
+    font-size: 65px;
+
+    filter:
+        drop-shadow(0 0 25px rgba(255, 50, 110, .5));
+
+    animation: heartbeat 1.3s infinite;
+}
+
+.hero-message {
+    color: #d0c5d1;
+    font-size: .95rem;
+}
+
+.scroll-indicator {
+    margin-top: 70px;
+
+    color: #827585;
+
+    font-size: .7rem;
+    letter-spacing: 2px;
+}
+
+.scroll-indicator b {
+    display: block;
+
+    margin-top: 12px;
+
+    font-size: 25px;
+
+    animation: arrow 1.5s infinite;
+}
+
+
+/* =========================
+   HEADINGS
+========================= */
+
+.section-heading {
+    max-width: 800px;
+
+    margin:
+        0 auto 70px;
+
+    text-align: center;
+}
+
+.section-number {
+    display: block;
+
+    color: var(--pink);
+
+    font-size: .7rem;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+    color: #938695;
+
+    text-transform: uppercase;
+
+    letter-spacing: 3px;
+
+    font-size: .7rem;
+}
+
+.section-heading h2 {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: clamp(3rem, 7vw, 5.5rem);
+
+    line-height: .9;
+
+    margin-top: 15px;
+}
+
+.section-heading h2 span {
+    display: block;
+
+    color: var(--blue);
+}
+
+.section-description {
+    max-width: 550px;
+
+    margin: 25px auto 0;
+
+    color: #a99eaa;
+
+    line-height: 1.8;
+
+    font-size: .85rem;
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message-section {
+    background:
+        radial-gradient(circle at 20% 50%,
+            rgba(255, 56, 113, .08),
+            transparent 30%),
+        #100813;
+}
+
+.letter-card {
+    width: min(850px, 100%);
+
+    margin: auto;
+
+    padding: 60px;
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(255, 255, 255, .08),
+            rgba(255, 255, 255, .025));
+
+    border: 1px solid rgba(255, 255, 255, .1);
+
+    box-shadow:
+        0 30px 100px rgba(0, 0, 0, .35);
+
+    backdrop-filter: blur(20px);
+
+    position: relative;
+}
+
+.letter-rose {
+    position: absolute;
+
+    font-size: 30px;
+
+    opacity: .7;
+}
+
+.rose-one {
+    top: 20px;
+    left: 25px;
+}
+
+.rose-two {
+    right: 25px;
+    bottom: 20px;
+}
+
+.letter-top {
+    display: flex;
+
+    justify-content: space-between;
+
+    color: var(--pink);
+
+    font-size: .7rem;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 40px;
+}
+
+.typing-area {
+    min-height: 400px;
+
+    color: #eee5ee;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+
+    line-height: 1.8;
+}
+
+.cursor {
+    color: var(--blue);
+
+    animation: blink .8s infinite;
+}
+
+.signature {
+    margin-top: 30px;
+
+    text-align: right;
+
+    color: #a79aa7;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 1.2rem;
+}
+
+.signature strong {
+    display: block;
+
+    color: var(--pink);
+
+    font-size: 1.5rem;
+}
+
+
+/* =========================
+   MEMORIES
+========================= */
+
+.memories-section {
+    background: #080914;
+}
+
+.memory-grid {
+    width: min(1100px, 100%);
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+.memory-card {
+    min-height: 330px;
+
+    padding: 30px;
+
+    border-radius: 25px;
+
+    border:
+        1px solid rgba(255, 255, 255, .1);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition: .4s;
+}
+
+.memory-card:hover {
+    transform:
+        translateY(-10px) rotate(.5deg);
+}
+
+.blue-card {
+    background:
+        linear-gradient(145deg,
+            rgba(30, 118, 190, .28),
+            rgba(10, 30, 65, .45));
+}
+
+.pink-card {
+    background:
+        linear-gradient(145deg,
+            rgba(255, 65, 132, .25),
+            rgba(70, 15, 50, .45));
+}
+
+.red-card {
+    background:
+        linear-gradient(145deg,
+            rgba(255, 40, 75, .25),
+            rgba(70, 10, 30, .45));
+}
+
+.purple-card {
+    background:
+        linear-gradient(145deg,
+            rgba(155, 90, 255, .25),
+            rgba(40, 15, 70, .45));
+}
+
+.memory-number {
+    position: absolute;
+
+    top: 20px;
+    left: 25px;
+
+    color:
+        rgba(255, 255, 255, .35);
+
+    font-size: .7rem;
+}
+
+.memory-icon {
+    font-size: 3rem;
+
+    margin-bottom: 20px;
+}
+
+.memory-line {
+    width: 35px;
+    height: 1px;
+
+    background:
+        rgba(255, 255, 255, .3);
+
+    margin-bottom: 25px;
+}
+
+.memory-card p {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 1.5rem;
+
+    line-height: 1.35;
+}
+
+.memory-card small {
+    margin-top: 20px;
+
+    color:
+        rgba(255, 255, 255, .45);
+
+    font-size: .7rem;
+}
+
+
+/* =========================
+   REASONS
+========================= */
+
+.reasons-section {
+    background:
+        radial-gradient(circle at 80% 20%,
+            rgba(77, 184, 255, .08),
+            transparent 30%),
+        #0d0711;
+}
+
+.reasons-grid {
+    width: min(1000px, 100%);
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+}
+
+.reason-card {
+    padding: 35px 25px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(255, 255, 255, .035);
+
+    border:
+        1px solid rgba(255, 255, 255, .08);
+
+    text-align: center;
+
+    transition: .35s;
+}
+
+.reason-card:hover {
+    transform: translateY(-8px);
+
+    border-color:
+        rgba(77, 184, 255, .4);
+}
+
+.reason-card>div {
+    font-size: 2rem;
+
+    margin-bottom: 20px;
+}
+
+.reason-card h3 {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 1.7rem;
+
+    margin-bottom: 12px;
+}
+
+.reason-card p {
+    color: #a79ba8;
+
+    font-size: .78rem;
+
+    line-height: 1.8;
+}
+
+
+/* =========================
+   MUSIC
+========================= */
+
+.music-section {
+    display: flex;
+
+    justify-content: center;
+
+    background:
+        radial-gradient(circle at 50% 50%,
+            rgba(77, 184, 255, .13),
+            transparent 35%),
+        #070a14;
+}
+
+.music-card {
+    width: min(900px, 100%);
+
+    display: grid;
+
+    grid-template-columns:
+        300px 1fr;
+
+    align-items: center;
+
+    gap: 60px;
+
+    padding: 60px;
+
+    border-radius: 30px;
+
+    background:
+        rgba(255, 255, 255, .045);
+
+    border:
+        1px solid rgba(255, 255, 255, .1);
+}
+
+.vinyl {
+    width: 270px;
+    height: 270px;
+
+    border-radius: 50%;
+
+    background:
+        repeating-radial-gradient(circle,
+            #08080b 0,
+            #08080b 3px,
+            #18181d 4px,
+            #08080b 6px);
+
+    box-shadow:
+        0 0 70px rgba(77, 184, 255, .2);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    animation:
+        spin 8s linear infinite;
+
+    animation-play-state: paused;
+}
+
+.music-card.playing .vinyl {
+    animation-play-state: running;
+}
+
+.vinyl-center {
+    width: 85px;
+    height: 85px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(135deg,
+            #ff4d8a,
+            #2e9fff);
+
+    font-size: 2rem;
+}
+
+.music-info h2 {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 4rem;
+
+    line-height: .9;
+}
+
+.music-info h2 span {
+    display: block;
+
+    color: var(--blue);
+}
+
+.music-info>p:not(.eyebrow) {
+    margin: 25px 0;
+
+    color: #aaa0ad;
+
+    line-height: 1.8;
+
+    font-size: .85rem;
+}
+
+.sound-wave {
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    margin-bottom: 25px;
+}
+
+.sound-wave span {
+    width: 3px;
+    height: 15px;
+
+    border-radius: 5px;
+
+    background: var(--blue);
+
+    animation:
+        wave 1s ease-in-out infinite;
+
+    animation-play-state: paused;
+}
+
+.music-card.playing .sound-wave span {
+    animation-play-state: running;
+}
+
+.sound-wave span:nth-child(2) {
+    animation-delay: .1s;
+}
+
+.sound-wave span:nth-child(3) {
+    animation-delay: .2s;
+}
+
+.sound-wave span:nth-child(4) {
+    animation-delay: .3s;
+}
+
+.sound-wave span:nth-child(5) {
+    animation-delay: .4s;
+}
+
+.sound-wave span:nth-child(6) {
+    animation-delay: .3s;
+}
+
+.sound-wave span:nth-child(7) {
+    animation-delay: .2s;
+}
+
+.sound-wave span:nth-child(8) {
+    animation-delay: .1s;
+}
+
+.music-main-btn {
+    border:
+        1px solid rgba(77, 184, 255, .4);
+
+    background:
+        rgba(77, 184, 255, .08);
+
+    color: white;
+
+    padding: 13px 22px;
+
+    border-radius: 50px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.music-main-btn:hover {
+    background:
+        rgba(77, 184, 255, .18);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   FINAL
+========================= */
+
+.final-section {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(circle at center,
+            rgba(255, 50, 110, .22),
+            transparent 40%),
+        #08050c;
+}
+
+.final-content {
+    max-width: 800px;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+.final-rose {
+    font-size: 70px;
+
+    animation:
+        roseFloat 3s ease-in-out infinite;
+}
+
+.final-content h2 {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size:
+        clamp(3.5rem, 9vw, 7rem);
+
+    line-height: .85;
+}
+
+.final-content h2 span {
+    display: block;
+
+    color: var(--blue);
+}
+
+.final-message {
+    max-width: 650px;
+
+    margin: 45px auto;
+}
+
+.final-message p {
+    color: #c7bdc8;
+
+    line-height: 1.9;
+
+    margin-bottom: 18px;
+
+    font-size: .95rem;
+}
+
+.final-divider {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    color: var(--pink);
+
+    margin: 35px 0;
+}
+
+.final-wish {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 2rem;
+}
+
+.final-wish strong {
+    color: var(--pink);
+}
+
+.forever {
+    margin: 20px 0 35px;
+
+    color: #918493;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 1.2rem;
+}
+
+.forever span {
+    display: block;
+
+    color: var(--blue);
+
+    font-size: 1.5rem;
+}
+
+
+/* =========================
+   POPUP
+========================= */
+
+.surprise-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(4, 2, 8, .85);
+
+    backdrop-filter:
+        blur(15px);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: .5s;
+
+    z-index: 2000;
+}
+
+.surprise-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.surprise-box {
+    width: min(600px, 100%);
+
+    padding: 60px 45px;
+
+    border-radius: 30px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(145deg,
+            rgba(255, 55, 120, .15),
+            rgba(50, 150, 255, .12));
+
+    border:
+        1px solid rgba(255, 255, 255, .15);
+
+    box-shadow:
+        0 30px 100px rgba(0, 0, 0, .6);
+
+    transform:
+        scale(.8) translateY(30px);
+
+    transition: .5s;
+
+    position: relative;
+}
+
+.surprise-overlay.show .surprise-box {
+    transform:
+        scale(1) translateY(0);
+}
+
+.close-surprise {
+    position: absolute;
+
+    right: 20px;
+    top: 15px;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, .08);
+
+    color: white;
+
+    font-size: 1.5rem;
+
+    cursor: pointer;
+}
+
+.surprise-heart {
+    font-size: 4rem;
+
+    animation:
+        heartbeat 1.4s infinite;
+}
+
+.surprise-box h2 {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 3.5rem;
+
+    line-height: .9;
+
+    margin: 20px 0;
+}
+
+.surprise-box h2 span {
+    display: block;
+
+    color: var(--pink);
+}
+
+.surprise-box>p:not(.eyebrow) {
+    color: #c8bec9;
+
+    line-height: 1.8;
+
+    font-size: .9rem;
+}
+
+.surprise-sign {
+    margin-top: 30px;
+
+    color: #9c8e9e;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 1.2rem;
+}
+
+.surprise-sign strong {
+    display: block;
+
+    color: var(--blue);
+
+    font-size: 1.5rem;
+}
+
+
+/* =========================
+   FLOATING OBJECTS
+========================= */
+
+.floating-heart,
+.rose-petal {
+    position: fixed;
+
+    pointer-events: none;
+
+    z-index: 50;
+}
+
+.floating-heart {
+    bottom: -50px;
+
+    animation:
+        floatHeart linear forwards;
+}
+
+.rose-petal {
+    top: -50px;
+
+    animation:
+        fallingPetal linear forwards;
+}
+
+.balloon {
+    position: fixed;
+
+    bottom: -150px;
+
+    width: 45px;
+    height: 58px;
+
+    border-radius:
+        50% 50% 45% 45%;
+
+    pointer-events: none;
+
+    z-index: 35;
+
+    animation:
+        balloonUp linear forwards;
+}
+
+.balloon::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -90px;
+
+    left: 50%;
+
+    width: 1px;
+    height: 90px;
+
+    background:
+        rgba(255, 255, 255, .35);
+}
+
+.balloon::before {
+    content: "";
+
+    position: absolute;
+
+    bottom: -5px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    border-left:
+        5px solid transparent;
+
+    border-right:
+        5px solid transparent;
+
+    border-top:
+        10px solid currentColor;
+}
+
+
+/* =========================
+   REVEAL
+========================= */
+
+.reveal {
+    opacity: 0;
+
+    transform:
+        translateY(50px);
+
+    transition:
+        opacity .9s ease,
+        transform .9s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes introFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.18);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes arrow {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+        opacity: .4;
+        transform: scale(.8) rotate(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3) rotate(180deg);
+    }
+}
+
+@keyframes floatHeart {
+    0% {
+        transform:
+            translateY(0) translateX(0) rotate(0) scale(.7);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: .8;
+    }
+
+    100% {
+        transform:
+            translateY(-110vh) translateX(var(--drift)) rotate(360deg) scale(1.2);
+
+        opacity: 0;
+    }
+}
+
+@keyframes fallingPetal {
+    0% {
+        transform:
+            translateY(0) translateX(0) rotate(0);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: .9;
+    }
+
+    100% {
+        transform:
+            translateY(115vh) translateX(var(--drift)) rotate(720deg);
+
+        opacity: .1;
+    }
+}
+
+@keyframes balloonUp {
+    0% {
+        transform:
+            translateY(0) translateX(0) rotate(-5deg);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        transform:
+            translateY(-60vh) translateX(var(--drift)) rotate(5deg);
+    }
+
+    100% {
+        transform:
+            translateY(-125vh) translateX(calc(var(--drift) * -1)) rotate(-5deg);
+
+        opacity: .7;
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes wave {
+
+    0%,
+    100% {
+        height: 10px;
+    }
+
+    50% {
+        height: 40px;
+    }
+}
+
+@keyframes roseFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform:
+            translateY(-15px) rotate(5deg);
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 850px) {
+
+    .memory-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .reasons-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .music-card {
+        grid-template-columns: 1fr;
+
+        text-align: center;
+
+        justify-items: center;
+
+        gap: 40px;
+    }
+
+    .sound-wave {
+        justify-content: center;
+    }
+
+    .vinyl {
+        width: 230px;
+        height: 230px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .section {
+        padding: 90px 5%;
+    }
+
+    .intro-content h1 {
+        font-size: 5rem;
+    }
+
+    .intro-content h1 span {
+        font-size: 35px;
+    }
+
+    .hero h2 {
+        font-size: 4.2rem;
+    }
+
+    .letter-card {
+        padding: 40px 25px;
+    }
+
+    .typing-area {
+        min-height: 500px;
+
+        font-size: 1.25rem;
+    }
+
+    .memory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .memory-card {
+        min-height: 280px;
+    }
+
+    .reasons-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .music-card {
+        padding: 40px 25px;
+    }
+
+    .music-info h2 {
+        font-size: 3.3rem;
+    }
+
+    .final-content h2 {
+        font-size: 4rem;
+    }
+
+    .final-message {
+        padding: 0 10px;
+    }
+
+    .surprise-box {
+        padding: 50px 25px;
+    }
+
+    .surprise-box h2 {
+        font-size: 3rem;
+    }
+}
